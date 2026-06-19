@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Phishing URL Guard | Real-Time Phishing Website Detector</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="background-decor blob-1"></div>
+    <div class="background-decor blob-2"></div>
+    
+    <div class="container">
+        <header>
+            <div class="logo">
+                <span class="shield-icon">🛡️</span>
+                <h1>URL<span>Guard</span></h1>
+            </div>
+            <p class="subtitle">Real-time phishing website detection powered by Machine Learning & AutoML</p>
+        </header>
+
+        <main>
+            <section class="card input-section">
+                <h2>Analyze a Website</h2>
+                <p class="card-desc">Enter any web address below to scan for phishing traits and security anomalies.</p>
+                
+                <form id="analysis-form">
+                    <div class="input-group">
+                        <span class="input-icon">🔗</span>
+                        <input type="text" id="url-input" placeholder="https://example.com/login" required autocomplete="off">
+                        <button type="submit" id="submit-btn">
+                            <span class="btn-text">Scan URL</span>
+                            <span class="spinner hidden"></span>
+                        </button>
+                    </div>
+                </form>
+
+                <div class="examples">
+                    <span>Quick Tests:</span>
+                    <button class="example-link" data-url="https://www.google.com">Google (Safe)</button>
+                    <button class="example-link" data-url="http://35.199.84.117/login">Suspicious IP</button>
+                    <button class="example-link" data-url="http://bit.ly/login-update">Shortened URL</button>
+                </div>
+            </section>
+
+            <section id="results-card" class="card results-card hidden">
+                <div class="results-header">
+                    <div class="result-badge-container">
+                        <div id="result-status-badge" class="badge">Safe</div>
+                    </div>
+                    <div class="confidence-container">
+                        <div class="gauge-wrapper">
+                            <svg class="gauge" viewBox="0 0 100 100">
+                                <circle class="gauge-bg" cx="50" cy="50" r="45"></circle>
+                                <circle id="gauge-fill" class="gauge-fill" cx="50" cy="50" r="45" stroke-dasharray="283" stroke-dashoffset="283"></circle>
+                            </svg>
+                            <div class="gauge-text">
+                                <span id="confidence-percentage">98%</span>
+                                <span class="gauge-label">Confidence</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="url-display-wrapper">
+                    <span class="url-label">Analyzed URL:</span>
+                    <span id="display-url" class="url-text">https://example.com</span>
+                </div>
+
+                <div class="analysis-breakdown">
+                    <h3>Security Feature Checklist</h3>
+                    <p class="breakdown-desc">The model analyzed 16 primary indicators to arrive at the classification above.</p>
+                    
+                    <div class="features-grid" id="features-list">
+                        <!-- Features will be dynamically inserted here -->
+                    </div>
+                </div>
+            </section>
+        </main>
+        
+        <footer>
+            <p>Designed with ❤️ for Phishing Website Detection using ML and AutoML | Powered by XGBoost</p>
+        </footer>
+    </div>
+
+    <script src="{{ url_for('static', filename='main.js') }}"></script>
+</body>
+</html>
